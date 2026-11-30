@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <jsimgt version="2">
-    <meta author="daniele" date="2026-11-25" description="sdasgfsdfas" name="ceph-3" version="2.0"/>
+    <meta author="Danielke" date="2026-11-30" description="sdasdasdasd" name="ceph-3" version="3.0"/>
     <parameters/>
     <model>
         <archive jmtVersion="1.5.0" name="ceph-3">
@@ -424,8 +424,23 @@
                         <parameter array="true" classPath="NetStrategies.RoutingStrategy" name="RoutingStrategy"/>
                     </section>
                 </node>
+                <node name="Router 2">
+                    <section className="Queue">
+                        <parameter classPath="java.lang.Integer" name="size">
+                            <value>-1</value>
+                        </parameter>
+                        <parameter array="true" classPath="java.lang.String" name="dropStrategies"/>
+                        <parameter classPath="NetStrategies.QueueGetStrategies.FCFSstrategy" name="FCFSstrategy"/>
+                        <parameter array="true" classPath="NetStrategies.QueuePutStrategy" name="QueuePutStrategy"/>
+                    </section>
+                    <section className="ServiceTunnel"/>
+                    <section className="Router">
+                        <parameter array="true" classPath="NetStrategies.RoutingStrategy" name="RoutingStrategy"/>
+                    </section>
+                </node>
                 <connection source="Source" target="Router"/>
                 <connection source="Router" target="Network"/>
+                <connection source="Router" target="Router 2"/>
                 <connection source="Network" target="Node 0"/>
                 <connection source="Network" target="Node 1"/>
                 <connection source="Network" target="Queue 7"/>
@@ -440,6 +455,7 @@
                 <connection source="OSD 1.1" target="Sink"/>
                 <connection source="Queue 7" target="Node 1"/>
                 <connection source="Queue-TEST" target="Sink"/>
+                <connection source="Router 2" target="Network"/>
             </sim>
             <jmodel>
                 <station name="Source">
@@ -452,16 +468,16 @@
                     <position angle="0.0" rotate="false" x="350.0" y="150.0"/>
                 </station>
                 <station name="Node 0">
-                    <position angle="0.0" rotate="false" x="500.0" y="100.0"/>
+                    <position angle="0.0" rotate="false" x="500.0" y="50.0"/>
                 </station>
                 <station name="OSD 0.0">
                     <position angle="0.0" rotate="false" x="650.0" y="50.0"/>
                 </station>
                 <station name="OSD 0.1">
-                    <position angle="0.0" rotate="false" x="593.0" y="150.0"/>
+                    <position angle="0.0" rotate="false" x="650.0" y="150.0"/>
                 </station>
                 <station name="Node 1">
-                    <position angle="0.0" rotate="false" x="590.0" y="216.0"/>
+                    <position angle="0.0" rotate="false" x="650.0" y="250.0"/>
                 </station>
                 <station name="OSD 1.0">
                     <position angle="0.0" rotate="false" x="800.0" y="100.0"/>
@@ -473,10 +489,13 @@
                     <position angle="0.0" rotate="false" x="950.0" y="150.0"/>
                 </station>
                 <station name="Queue 7">
-                    <position angle="0.0" rotate="false" x="516.0" y="320.0"/>
+                    <position angle="0.0" rotate="false" x="500.0" y="150.0"/>
                 </station>
                 <station name="Queue-TEST">
-                    <position angle="0.0" rotate="false" x="382.0" y="403.0"/>
+                    <position angle="0.0" rotate="false" x="500.0" y="250.0"/>
+                </station>
+                <station name="Router 2">
+                    <position angle="0.0" rotate="false" x="334.0" y="411.0"/>
                 </station>
             </jmodel>
         </archive>
